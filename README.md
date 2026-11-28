@@ -40,11 +40,11 @@ The page is one static file. Pictures are from his portrait and his Fabriqa prof
 
 **Comet Glow loader.** The intro is the comet mark on `#0B0D12`. It leaves when the page has loaded, or after 1.2 seconds. Skip and Escape dismiss it. Reduced motion skips it. In the navbar the same comet orbits on hover and focus, and a small one sits beside the Karachi label.
 
-**Theme.** Light and dark, remembered on the device. Dark is `#0B0D12` and `#C8FF2E`. Light is `#F3F4EF` and `#3B5BFF`.
+**Theme.** Light and dark. The first visit follows the system theme, and the toggle is remembered after that. Dark is `#0B0D12` and `#C8FF2E`. Light is `#F3F4EF` and `#3B5BFF`. The hero photo swaps with the theme. Light shows the supplied portrait as a square, with the blue ring already in the file and no extra frame.
 
 **Access.** Skip link, labelled controls, alt text, and a menu that closes from the keyboard. `prefers-reduced-motion` removes the loader, the comet orbit, GSAP, and the 3D field.
 
-**Performance.** Self-hosted woff2 fonts, with Unbounded and Space Grotesk preloaded. Portrait and work stills ship as AVIF and WebP with `srcset`. Work images lazy-load. Three.js and GSAP load from jsDelivr only when they will run. There is no build step.
+**Performance.** Self-hosted woff2 fonts, with Unbounded and Space Grotesk preloaded. The active hero photo is preloaded as WebP. Work stills ship as AVIF and WebP with `srcset`, and lazy-load. Three.js and GSAP load from jsDelivr only when they will run. There is no build step.
 
 ## Stack
 
@@ -72,12 +72,22 @@ The page is one static file. Pictures are from his portrait and his Fabriqa prof
 ├── icon-512.png
 ├── icon-512-maskable.png
 ├── fonts/                     Unbounded, Space Grotesk, JetBrains Mono
-├── img/                       portrait and Fabriqa stills, AVIF and WebP
+├── img/                       Fabriqa stills, AVIF and WebP
 ├── svg/                       Comet Glow lockups and wordmarks
+├── assets/hero/               dark and light hero photos
 └── assets/readme/             lockup and screenshots on this page
 ```
 
 The page sections are hero, about, services, work, AI Launchpad, experience, skills, education, and contact.
+
+## How to change your hero photos
+
+Replace both the JPEG and the WebP. Each file is a square, at least 1024×1024, with the subject centred.
+
+- Dark: `assets/hero/hero-dark.jpg` and `assets/hero/hero-dark.webp`. This is the lime-ring plate. The page shows that file as it is.
+- Light: `assets/hero/hero-light.jpg` and `assets/hero/hero-light.webp`. Put the ring and the shadow in the file. The page does not add a ring, a clip, or a shadow. Use `#F3F4EF` as the field so the square sits on the light page.
+
+The first visit follows `prefers-color-scheme`. After a toggle, the choice is remembered.
 
 ## Local development
 
