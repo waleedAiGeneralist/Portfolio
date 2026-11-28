@@ -32,7 +32,7 @@ try {
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230B0D12'/%3E%3Crect x='4' y='4' width='56' height='56' fill='none' stroke='%23C8FF2E' stroke-width='2' stroke-dasharray='4 3'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='Arial,sans-serif' font-size='22' font-weight='700' fill='%23C8FF2E'%3EWA%3C/text%3E%3C/svg%3E">
 <link rel="preload" href="fonts/unbounded-500.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/space-grotesk-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="img/waleed-portrait-1080.avif" as="image" type="image/avif" fetchpriority="high">
+<link rel="preload" href="img/waleed-portrait-1024.avif" as="image" type="image/avif" fetchpriority="high">
 <!--
   Content notes for review. None of this comment is shown on the page.
   1. Work stills are frames from Waleed's 2026 Fabriqa client profile (the PDF he supplied) plus the profile cover and his brand-plate portrait. They are not stock photos.
@@ -421,7 +421,7 @@ html[data-theme="light"] #hero3d{display:none}
 .hero .wrap{position:relative;z-index:1}
 .portrait.plate{padding:0}
 .portrait.plate::after{content:none}
-.portrait.plate img{width:100%;height:auto;aspect-ratio:1;object-fit:cover}
+.portrait.plate img{width:100%;height:auto;aspect-ratio:1;object-fit:contain;object-position:center}
 .meters{display:grid;grid-template-columns:1fr 1fr;gap:1px;margin-top:28px;background:var(--line)}
 .meters div{background:var(--bg);padding:14px 12px}
 .meters dt{font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
@@ -543,9 +543,9 @@ html[data-theme="light"] #hero3d{display:none}
       </div>
       <figure class="portrait plate">
         <picture>
-          <source type="image/avif" srcset="img/waleed-portrait-640.avif 640w, img/waleed-portrait-1080.avif 1080w" sizes="(max-width: 960px) 86vw, 420px">
-          <source type="image/webp" srcset="img/waleed-portrait-640.webp 640w, img/waleed-portrait-1080.webp 1080w" sizes="(max-width: 960px) 86vw, 420px">
-          <img src="img/waleed-portrait-1080.webp" width="1080" height="1080" alt="Portrait of Waleed Ahmed on his brand plate, a lime ring on a near-black dotted field." fetchpriority="high" decoding="async">
+          <source type="image/avif" srcset="img/waleed-portrait-640.avif 640w, img/waleed-portrait-1024.avif 1024w" sizes="(max-width: 960px) 86vw, 420px">
+          <source type="image/webp" srcset="img/waleed-portrait-640.webp 640w, img/waleed-portrait-1024.webp 1024w" sizes="(max-width: 960px) 86vw, 420px">
+          <img src="img/waleed-portrait-1024.webp" width="1024" height="1024" alt="Portrait of Waleed Ahmed in a navy blazer, inside a lime ring on a dark dotted plate." fetchpriority="high" decoding="async">
         </picture>
         <figcaption>Waleed Ahmed · Karachi</figcaption>
       </figure>
