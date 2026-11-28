@@ -39,7 +39,8 @@ try {
 <!--
   Content notes for review. None of this comment is shown on the page.
   1. Work stills are frames from Waleed's 2026 Fabriqa client profile (the PDF he supplied) plus the profile cover and his brand-plate portrait. They are not stock photos.
-  2. ASSUMPTION: "DM SETUP" opens https://x.com/WaleedAhme15388. Phone, email, and WhatsApp are intentionally not published.
+  2. DM SETUP opens LinkedIn. Change SETUP_URL in the script at the bottom of this file to retarget every data-setup button. Phone and email are not published.
+  2b. PLACEHOLDER: "Join the next AI Launchpad cohort" opens the public class playlist. There is no cohort signup URL yet.
   3. TODO: direct URL for the AI Launchpad learning website. The resume says he built one. No URL is published here.
   4. Sygnea Digital is a past role: Oct 2025 – Nov 2026. Do not describe it as current.
   5. Fabriqa has no published start date. The timeline says Now and does not invent a year.
@@ -213,9 +214,14 @@ html[data-theme="light"] .lockup-light{display:block}
   border:1px solid transparent;letter-spacing:-.01em;
 }
 .btn-primary{background:var(--accent);color:var(--accent-ink)}
-.btn-primary:hover{filter:brightness(1.06)}
-.btn-ghost{background:transparent;color:var(--text);border-color:var(--line-strong)}
-.btn-ghost:hover{border-color:var(--text)}
+.btn-primary:hover{filter:brightness(1.08)}
+.btn-ghost{background:transparent;color:var(--accent);border-color:var(--accent)}
+.btn-ghost:hover{background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.magnet{transition:transform .2s ease}
+.cta-band{margin:8px 0 4px;padding:28px 0 8px;border-top:1px dashed var(--line-strong);display:grid;gap:12px;justify-items:start}
+.cta-band h2{font-size:clamp(1.7rem,3vw,2.45rem);max-width:18ch}
+.cta-band p{color:var(--muted);max-width:46ch}
+.dock{display:none}
 .chip{
   font-family:var(--mono);font-size:.78rem;letter-spacing:.08em;
   background:var(--accent-ink);color:var(--accent);padding:4px 7px;
@@ -393,7 +399,7 @@ section{padding:72px 0}
   background:var(--accent);color:var(--accent-ink);
   padding:72px 0;
 }
-.contact h2{font-size:clamp(2.6rem,8vw,5rem);max-width:10ch}
+.contact h2{font-size:clamp(2.4rem,6vw,4.2rem);max-width:14ch}
 .contact .deck{color:var(--accent-ink);max-width:36ch}
 .contact .btn-primary{background:var(--accent-ink);color:var(--accent)}
 .contact .btn-primary:hover{filter:none;opacity:.92}
@@ -469,6 +475,10 @@ html[data-theme="light"] #hero3d{display:none}
   }
   .js .nav-links.open{display:flex}
   .lockup{height:22px}
+  .dock{display:block;position:fixed;z-index:8;left:12px;right:12px;bottom:12px}
+  .dock .btn{width:100%;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+  body{padding-bottom:84px}
+  body.menu-open .dock,.dock.is-hidden{display:none}
   .js .nav-links a{font-family:var(--display);font-size:clamp(1.8rem,7vw,2.4rem);letter-spacing:-.03em;min-height:52px;color:var(--text)}
   .no-js .nav-links{flex-wrap:wrap}
   .showcase-viewport{overflow-x:auto;scroll-snap-type:x mandatory}
@@ -518,8 +528,7 @@ html[data-theme="light"] #hero3d{display:none}
     </nav>
     <div class="nav-actions">
       <button class="theme" type="button" id="themeBtn" aria-pressed="false">Light</button>
-      <!-- ASSUMPTION: DM SETUP opens X. Phone and email are not published. -->
-      <a class="btn btn-primary nav-cta" href="https://x.com/WaleedAhme15388">DM <span class="chip">SETUP</span></a>
+      <a class="btn btn-primary nav-cta" data-setup href="https://www.linkedin.com/in/waleed-ai">DM <span class="chip">SETUP</span></a>
       <button class="menu-btn" type="button" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
     </div>
   </div>
@@ -536,8 +545,8 @@ html[data-theme="light"] #hero3d{display:none}
         <p class="resume">AI Manager · AI UGC &amp; Generative Content · AI Agents &amp; Automation</p>
         <p class="support">I help businesses grow with AI automation and AI ads. Hands-on builder, not a slide-deck consultant.</p>
         <div class="actions">
-          <a class="btn btn-primary" href="https://x.com/WaleedAhme15388">DM <span class="chip">SETUP</span> <span class="sr-only">on X for an AI automation plan</span></a>
-          <a class="btn btn-ghost" href="https://www.linkedin.com/in/waleed-ai">LinkedIn</a>
+          <a class="btn btn-primary magnet" data-setup href="https://www.linkedin.com/in/waleed-ai">Get your AI automation plan <span class="chip">SETUP</span></a>
+          <a class="btn btn-ghost magnet" href="#work">See my work</a>
         </div>
         <ul class="socials" aria-label="Profiles">
           <li><a href="https://www.linkedin.com/in/waleed-ai" aria-label="LinkedIn (opens in a new tab)"><svg><use href="#i-in"/></svg></a></li>
@@ -786,6 +795,12 @@ html[data-theme="light"] #hero3d{display:none}
         <p class="note"><a href="https://fabriqa.site/">fabriqa.site</a></p>
       </article>
 
+      <aside class="cta-band" aria-label="Start a Fabriqa project">
+        <h2>Want visuals like these for your brand?</h2>
+        <p>Lookbooks, banners, reels, and UGC ads for the next collection. DM SETUP and tell me the brief.</p>
+        <a class="btn btn-primary magnet" data-setup href="https://www.linkedin.com/in/waleed-ai">Get a Fabriqa plan</a>
+      </aside>
+
       <article class="case rise">
         <header class="case-h">
           <span class="num">02</span>
@@ -856,6 +871,12 @@ html[data-theme="light"] #hero3d{display:none}
           </div>
         </div>
       </div>
+      <!-- PLACEHOLDER: no next-cohort signup URL yet. This opens the public class playlist. -->
+      <aside class="cta-band" aria-label="AI Launchpad cohort">
+        <h2>Join the next AI Launchpad cohort</h2>
+        <p>The signup link is not live yet. The last 11+ hour cohort is free to watch on Apna Kamao.</p>
+        <a class="btn btn-primary magnet" href="https://www.youtube.com/watch?v=gqfp1O4vAgI&amp;list=PLdsUEmlhUIjU">Watch the last cohort</a>
+      </aside>
     </div>
   </section>
 
@@ -961,19 +982,14 @@ html[data-theme="light"] #hero3d{display:none}
   <section class="contact" id="contact" aria-labelledby="contact-title">
     <div class="wrap">
       <p class="kicker">Contact</p>
-      <h2 id="contact-title">DM "SETUP".</h2>
-      <p class="deck">Send that word on X for an AI automation plan. Or message on LinkedIn. Follow on X for daily AI tools and workflows.</p>
+      <h2 id="contact-title">Let's build AI that grows your business.</h2>
+      <p class="deck">DM the word SETUP on LinkedIn and I'll send an AI automation plan. Follow the tools on X, and the classes on YouTube.</p>
       <div class="actions">
-        <a class="btn btn-primary" href="https://x.com/WaleedAhme15388">DM <span class="chip">SETUP</span></a>
-        <a class="btn btn-ghost" href="https://www.linkedin.com/in/waleed-ai">LinkedIn</a>
+        <a class="btn btn-primary magnet" data-setup href="https://www.linkedin.com/in/waleed-ai">LinkedIn <span class="chip">SETUP</span></a>
+        <a class="btn btn-ghost" href="https://x.com/WaleedAhme15388">X</a>
+        <a class="btn btn-ghost" href="https://www.youtube.com/@ApnaKamaoPakistan">YouTube · Apna Kamao</a>
       </div>
-      <p class="follow">Also on <a href="https://www.instagram.com/aiwithwaleed/">Instagram</a>, <a href="https://www.facebook.com/WaleedTheDev">Facebook</a>, and <a href="https://www.youtube.com/@ApnaKamaoPakistan">YouTube</a>.</p>
-      <ul class="contact-list">
-        <li><a href="https://x.com/WaleedAhme15388"><span>X</span><b>DM SETUP</b></a></li>
-        <li><a href="https://www.linkedin.com/in/waleed-ai"><span>LinkedIn</span><b>in/waleed-ai</b></a></li>
-        <li><a href="https://fabriqa.site/"><span>Studio</span><b>fabriqa.site</b></a></li>
-        <li><span>Based in</span><b>Karachi, Pakistan</b></li>
-      </ul>
+      <p class="follow">Studio: <a href="https://fabriqa.site/">fabriqa.site</a></p>
     </div>
   </section>
 </main>
@@ -989,11 +1005,16 @@ html[data-theme="light"] #hero3d{display:none}
   </div>
 </footer>
 
+<a class="dock" data-setup href="https://www.linkedin.com/in/waleed-ai"><span class="btn btn-primary">DM <span class="chip">SETUP</span> for your AI plan</span></a>
+
 <script>
 (function () {
   var root = document.documentElement;
   root.classList.add("js");
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // SETUP_URL: change this one line to retarget every [data-setup] button.
+  var SETUP_URL = "https://www.linkedin.com/in/waleed-ai";
+  document.querySelectorAll("[data-setup]").forEach(function (el) { el.href = SETUP_URL; });
 
   var themeBtn = document.getElementById("themeBtn");
   var themeMeta = document.querySelector('meta[name="theme-color"]');
@@ -1002,7 +1023,7 @@ html[data-theme="light"] #hero3d{display:none}
     var light = theme === "light";
     themeBtn.textContent = light ? "Dark" : "Light";
     themeBtn.setAttribute("aria-pressed", light ? "true" : "false");
-    themeBtn.setAttribute("aria-label", light ? "Switch to dark theme" : "Switch to light theme");
+    themeBtn.setAttribute("aria-label", light ? "Dark theme" : "Light theme");
     if (themeMeta) themeMeta.setAttribute("content", light ? "#F3F4EF" : "#0B0D12");
   }
   applyTheme(root.dataset.theme === "light" ? "light" : "dark");
@@ -1026,6 +1047,7 @@ html[data-theme="light"] #hero3d{display:none}
     menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
     menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
     document.body.style.overflow = open ? "hidden" : "";
+    document.body.classList.toggle("menu-open", open);
     main.inert = open;
     footer.inert = open;
   }
@@ -1074,6 +1096,27 @@ html[data-theme="light"] #hero3d{display:none}
     play.replaceWith(frame);
     frame.focus();
   });
+
+  var dock = document.querySelector(".dock");
+  var contact = document.getElementById("contact");
+  if (dock && contact && "IntersectionObserver" in window) {
+    var dockWatch = new IntersectionObserver(function (entries) {
+      dock.classList.toggle("is-hidden", entries[0].isIntersecting);
+    }, { threshold: 0.2 });
+    dockWatch.observe(contact);
+  }
+  if (!reduce && window.matchMedia("(pointer: fine)").matches) {
+    document.querySelectorAll(".magnet").forEach(function (btn) {
+      btn.addEventListener("pointermove", function (e) {
+        if (e.pointerType && e.pointerType !== "mouse") return;
+        var r = btn.getBoundingClientRect();
+        var x = ((e.clientX - r.left) / r.width - 0.5) * 8;
+        var y = ((e.clientY - r.top) / r.height - 0.5) * 5;
+        btn.style.transform = "translate(" + x.toFixed(1) + "px," + y.toFixed(1) + "px)";
+      });
+      btn.addEventListener("pointerleave", function () { btn.style.transform = ""; });
+    });
+  }
 
   document.querySelectorAll('a[href^="http"]').forEach(function (a) {
     a.target = "_blank";
