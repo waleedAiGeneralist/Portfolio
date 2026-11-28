@@ -39,7 +39,7 @@ try {
 <!--
   Content notes for review. None of this comment is shown on the page.
   1. Work stills are frames from Waleed's 2026 Fabriqa client profile (the PDF he supplied) plus the profile cover and his brand-plate portrait. They are not stock photos.
-  2. DM SETUP opens LinkedIn. Change SETUP_URL in the script at the bottom of this file to retarget every data-setup button. Phone and email are not published.
+  2. TODO: BOOKING_URL, AUDIT_URL, and PLAN_URL point at LinkedIn until a Calendly or Cal.com link exists. Change those three constants in the script at the bottom of this file. Phone and email are not published. DM SETUP is not used.
   2b. PLACEHOLDER: "Join the next AI Launchpad cohort" opens the public class playlist. There is no cohort signup URL yet.
   3. TODO: direct URL for the AI Launchpad learning website. The resume says he built one. No URL is published here.
   4. Sygnea Digital is a past role: Oct 2025 – Nov 2026. Do not describe it as current.
@@ -218,9 +218,23 @@ html[data-theme="light"] .lockup-light{display:block}
 .btn-ghost{background:transparent;color:var(--accent);border-color:var(--accent)}
 .btn-ghost:hover{background:color-mix(in srgb,var(--accent) 12%,transparent)}
 .magnet{transition:transform .2s ease}
-.cta-band{margin:8px 0 4px;padding:28px 0 8px;border-top:1px dashed var(--line-strong);display:grid;gap:12px;justify-items:start}
+.cta-band{margin:8px 0 4px;padding:28px 0 8px;border-top:1px dashed var(--line-strong);display:grid;gap:14px}
 .cta-band h2{font-size:clamp(1.7rem,3vw,2.45rem);max-width:18ch}
-.cta-band p{color:var(--muted);max-width:46ch}
+.cta-band .deck{color:var(--muted);max-width:46ch}
+.included{margin:12px 0 0;font-family:var(--mono);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+.offer-grid{display:grid;gap:12px;width:100%}
+.offer{
+  display:flex;flex-direction:column;gap:8px;min-height:100%;
+  padding:18px 16px;text-decoration:none;color:inherit;
+  border:1px dashed var(--line-strong);
+  background:color-mix(in srgb,var(--bg-elev) 72%,transparent);
+}
+.offer b{font-family:var(--display);font-weight:500;letter-spacing:-.03em;font-size:1.15rem}
+.offer span{color:var(--muted);font-size:.95rem}
+.offer:hover{border-color:var(--accent)}
+.contact .offer{background:transparent;border-color:color-mix(in srgb,var(--accent-ink) 40%,transparent);color:var(--accent-ink)}
+.contact .offer span{color:color-mix(in srgb,var(--accent-ink) 82%,transparent)}
+.contact .offer:hover{border-color:var(--accent-ink)}
 .dock{display:none}
 .chip{
   font-family:var(--mono);font-size:.78rem;letter-spacing:.08em;
@@ -446,6 +460,7 @@ html[data-theme="light"] #hero3d{display:none}
 
 @media (min-width:720px){
   :root{--pad:28px}
+  .offer-grid{grid-template-columns:repeat(3,1fr)}
   .meters{grid-template-columns:repeat(3,1fr)}
   .edu div{grid-template-columns:180px 1fr;align-items:baseline}
   .launch{grid-template-columns:1fr 1fr;align-items:start}
@@ -528,7 +543,7 @@ html[data-theme="light"] #hero3d{display:none}
     </nav>
     <div class="nav-actions">
       <button class="theme" type="button" id="themeBtn" aria-pressed="false">Light</button>
-      <a class="btn btn-primary nav-cta" data-setup href="https://www.linkedin.com/in/waleed-ai">DM <span class="chip">SETUP</span></a>
+      <a class="btn btn-primary nav-cta" data-booking href="https://www.linkedin.com/in/waleed-ai/">Book a call</a>
       <button class="menu-btn" type="button" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
     </div>
   </div>
@@ -543,11 +558,12 @@ html[data-theme="light"] #hero3d{display:none}
         <h1 id="hero-title">I build AI that <em>grows</em> your business.</h1>
         <p class="lede">AI Generalist. Founder of Fabriqa. AI Trainer at Apna Kamao.</p>
         <p class="resume">AI Manager · AI UGC &amp; Generative Content · AI Agents &amp; Automation</p>
-        <p class="support">I help businesses grow with AI automation and AI ads. Hands-on builder, not a slide-deck consultant.</p>
+        <p class="support">Let's talk about how AI can grow your business, 15 minutes, no fluff.</p>
         <div class="actions">
-          <a class="btn btn-primary magnet" data-setup href="https://www.linkedin.com/in/waleed-ai">Get your AI automation plan <span class="chip">SETUP</span></a>
+          <a class="btn btn-primary magnet" data-booking href="https://www.linkedin.com/in/waleed-ai/">Book a free 15-min growth call</a>
           <a class="btn btn-ghost magnet" href="#work">See my work</a>
         </div>
+        <p class="included">Free AI plan &amp; audit included</p>
         <ul class="socials" aria-label="Profiles">
           <li><a href="https://www.linkedin.com/in/waleed-ai" aria-label="LinkedIn (opens in a new tab)"><svg><use href="#i-in"/></svg></a></li>
           <li><a href="https://x.com/WaleedAhme15388" aria-label="X (opens in a new tab)"><svg><use href="#i-x"/></svg></a></li>
@@ -795,10 +811,14 @@ html[data-theme="light"] #hero3d{display:none}
         <p class="note"><a href="https://fabriqa.site/">fabriqa.site</a></p>
       </article>
 
-      <aside class="cta-band" aria-label="Start a Fabriqa project">
+      <aside class="cta-band" aria-label="Ways to start">
         <h2>Want visuals like these for your brand?</h2>
-        <p>Lookbooks, banners, reels, and UGC ads for the next collection. DM SETUP and tell me the brief.</p>
-        <a class="btn btn-primary magnet" data-setup href="https://www.linkedin.com/in/waleed-ai">Get a Fabriqa plan</a>
+        <p class="deck">Pick one. Each one is free, and each one starts with a message on LinkedIn until a booking page is ready.</p>
+        <div class="offer-grid">
+          <a class="offer magnet" data-booking href="https://www.linkedin.com/in/waleed-ai/"><b>Free 15-min growth call</b><span>Let's talk about how AI can grow your business, 15 minutes, no fluff.</span></a>
+          <a class="offer magnet" data-audit href="https://www.linkedin.com/in/waleed-ai/"><b>Free business audit</b><span>Get a free audit of your business. I'll show you where AI can save you time and bring in sales.</span></a>
+          <a class="offer magnet" data-plan href="https://www.linkedin.com/in/waleed-ai/"><b>Free AI plan</b><span>Get your free AI plan, a step-by-step automation roadmap for your business.</span></a>
+        </div>
       </aside>
 
       <article class="case rise">
@@ -983,13 +1003,16 @@ html[data-theme="light"] #hero3d{display:none}
     <div class="wrap">
       <p class="kicker">Contact</p>
       <h2 id="contact-title">Let's build AI that grows your business.</h2>
-      <p class="deck">DM the word SETUP on LinkedIn and I'll send an AI automation plan. Follow the tools on X, and the classes on YouTube.</p>
+      <p class="deck">Let's talk about how AI can grow your business, 15 minutes, no fluff.</p>
       <div class="actions">
-        <a class="btn btn-primary magnet" data-setup href="https://www.linkedin.com/in/waleed-ai">LinkedIn <span class="chip">SETUP</span></a>
-        <a class="btn btn-ghost" href="https://x.com/WaleedAhme15388">X</a>
-        <a class="btn btn-ghost" href="https://www.youtube.com/@ApnaKamaoPakistan">YouTube · Apna Kamao</a>
+        <a class="btn btn-primary magnet" data-booking href="https://www.linkedin.com/in/waleed-ai/">Book a free 15-min growth call</a>
       </div>
-      <p class="follow">Studio: <a href="https://fabriqa.site/">fabriqa.site</a></p>
+      <div class="offer-grid" style="margin-top:22px">
+        <a class="offer" data-booking href="https://www.linkedin.com/in/waleed-ai/"><b>Free 15-min growth call</b><span>Let's talk about how AI can grow your business, 15 minutes, no fluff.</span></a>
+        <a class="offer" data-audit href="https://www.linkedin.com/in/waleed-ai/"><b>Free business audit</b><span>Get a free audit of your business. I'll show you where AI can save you time and bring in sales.</span></a>
+        <a class="offer" data-plan href="https://www.linkedin.com/in/waleed-ai/"><b>Free AI plan</b><span>Get your free AI plan, a step-by-step automation roadmap for your business.</span></a>
+      </div>
+      <p class="follow">Also on <a href="https://x.com/WaleedAhme15388">X</a> and <a href="https://www.youtube.com/@ApnaKamaoPakistan">YouTube · Apna Kamao</a>. Studio: <a href="https://fabriqa.site/">fabriqa.site</a></p>
     </div>
   </section>
 </main>
@@ -1005,16 +1028,20 @@ html[data-theme="light"] #hero3d{display:none}
   </div>
 </footer>
 
-<a class="dock" data-setup href="https://www.linkedin.com/in/waleed-ai"><span class="btn btn-primary">DM <span class="chip">SETUP</span> for your AI plan</span></a>
+<a class="dock" data-booking href="https://www.linkedin.com/in/waleed-ai/"><span class="btn btn-primary">Book a free 15-min growth call</span></a>
 
 <script>
 (function () {
   var root = document.documentElement;
   root.classList.add("js");
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  // SETUP_URL: change this one line to retarget every [data-setup] button.
-  var SETUP_URL = "https://www.linkedin.com/in/waleed-ai";
-  document.querySelectorAll("[data-setup]").forEach(function (el) { el.href = SETUP_URL; });
+  // TODO: replace these with Calendly or Cal.com when a booking page exists.
+  var BOOKING_URL = "https://www.linkedin.com/in/waleed-ai/";
+  var AUDIT_URL = "https://www.linkedin.com/in/waleed-ai/";
+  var PLAN_URL = "https://www.linkedin.com/in/waleed-ai/";
+  document.querySelectorAll("[data-booking]").forEach(function (el) { el.href = BOOKING_URL; });
+  document.querySelectorAll("[data-audit]").forEach(function (el) { el.href = AUDIT_URL; });
+  document.querySelectorAll("[data-plan]").forEach(function (el) { el.href = PLAN_URL; });
 
   var themeBtn = document.getElementById("themeBtn");
   var themeMeta = document.querySelector('meta[name="theme-color"]');
