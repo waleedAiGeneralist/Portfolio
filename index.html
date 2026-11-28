@@ -29,7 +29,10 @@ try {
 <meta name="twitter:description" content="I build AI that grows your business. Automation, AI ads, and fashion visuals from Karachi.">
 <meta name="twitter:image" content="https://waleedaigeneralist.github.io/Portfolio/og.png">
 <meta name="twitter:image:alt" content="Waleed Ahmed, AI Generalist in Karachi. I build AI that grows your business.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230B0D12'/%3E%3Crect x='4' y='4' width='56' height='56' fill='none' stroke='%23C8FF2E' stroke-width='2' stroke-dasharray='4 3'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='Arial,sans-serif' font-size='22' font-weight='700' fill='%23C8FF2E'%3EWA%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="fonts/unbounded-500.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/space-grotesk-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="img/waleed-portrait-1024.avif" as="image" type="image/avif" fetchpriority="high">
@@ -174,12 +177,11 @@ header,main,footer{position:relative;z-index:1}
 }
 .nav.scrolled{border-bottom-color:var(--line)}
 .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;width:min(var(--max),calc(100% - var(--pad)*2));margin-inline:auto}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;letter-spacing:-.02em}
-.mark{
-  width:36px;height:36px;display:grid;place-items:center;
-  border:1px dashed var(--accent);color:var(--accent);
-  font-family:var(--display);font-size:.68rem;letter-spacing:-.04em;
-}
+.logo{display:flex;align-items:center;text-decoration:none;min-height:44px}
+.lockup{height:28px;width:auto;display:block}
+.lockup-light{display:none}
+html[data-theme="light"] .lockup-dark{display:none}
+html[data-theme="light"] .lockup-light{display:block}
 .nav-links{list-style:none;display:flex;gap:4px;margin:0;padding:0}
 .nav-links a{text-decoration:none;color:var(--muted);font-size:.95rem;padding:8px 10px;display:inline-flex;min-height:44px;align-items:center}
 .nav-links a:hover,.nav-links a[aria-current="true"]{color:var(--text)}
@@ -466,6 +468,7 @@ html[data-theme="light"] #hero3d{display:none}
     border-top:1px solid var(--line);
   }
   .js .nav-links.open{display:flex}
+  .lockup{height:22px}
   .js .nav-links a{font-family:var(--display);font-size:clamp(1.8rem,7vw,2.4rem);letter-spacing:-.03em;min-height:52px;color:var(--text)}
   .no-js .nav-links{flex-wrap:wrap}
   .showcase-viewport{overflow-x:auto;scroll-snap-type:x mandatory}
@@ -500,7 +503,10 @@ html[data-theme="light"] #hero3d{display:none}
 
 <header class="nav" id="nav">
   <div class="nav-inner">
-    <a class="logo" href="#top" aria-label="WA Waleed Ahmed, back to top"><span class="mark" aria-hidden="true">WA</span><span>Waleed Ahmed</span></a>
+    <a class="logo" href="#top">
+      <img class="lockup lockup-dark" src="svg/waleedaiguy-lockup-on-dark.svg" alt="waleedaiguy" width="198" height="28">
+      <img class="lockup lockup-light" src="svg/waleedaiguy-lockup-on-light.svg" alt="" width="198" height="28">
+    </a>
     <nav aria-label="Primary">
       <ul class="nav-links" id="navLinks">
         <li><a href="#services">Services</a></li>
@@ -974,6 +980,10 @@ html[data-theme="light"] #hero3d{display:none}
 
 <footer>
   <div class="wrap foot">
+    <a class="logo" href="#top">
+      <img class="lockup lockup-dark" src="svg/waleedaiguy-lockup-on-dark.svg" alt="waleedaiguy" width="170" height="24">
+      <img class="lockup lockup-light" src="svg/waleedaiguy-lockup-on-light.svg" alt="" width="170" height="24">
+    </a>
     <span>© 2026 Waleed Ahmed · Karachi</span>
     <a href="#top">Back to top</a>
   </div>
