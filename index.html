@@ -585,6 +585,7 @@ html[data-theme="light"] #hero3d{display:none}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .loader{display:none!important}
+  .rise{opacity:1!important;visibility:visible!important;transform:none!important}
 }
 </style>
 </head>
@@ -1181,6 +1182,7 @@ html[data-theme="light"] #hero3d{display:none}
     themeBtn.setAttribute("aria-pressed", light ? "true" : "false");
     themeBtn.setAttribute("aria-label", light ? "Dark theme" : "Light theme");
     if (themeMeta) themeMeta.setAttribute("content", light ? "#F3F4EF" : "#0B0D12");
+    if (window.__refreshMotion) window.__refreshMotion();
     var darkPic = document.querySelector(".hero-photo-dark");
     var lightPic = document.querySelector(".hero-photo-light");
     if (darkPic && lightPic) {
@@ -1311,6 +1313,7 @@ if (!reduce) {
         autoAlpha: 0,
         duration: 0.7,
         ease: "power2.out",
+        immediateRender: false,
         scrollTrigger: { trigger: el, start: "top 92%", once: true }
       });
     });
@@ -1371,9 +1374,35 @@ if (!reduce) {
       });
     });
 
-    window.addEventListener("load", function () { ScrollTrigger.refresh(); });
+    function refreshMotion() {
+      ScrollTrigger.refresh();
+    }
+    window.__refreshMotion = refreshMotion;
+    if (document.readyState === "complete") refreshMotion();
+    else window.addEventListener("load", refreshMotion);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(refreshMotion);
+    var resizeTimer;
+    window.addEventListener("resize", function () {
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(refreshMotion, 150);
+    });
+    window.setTimeout(function () {
+      document.querySelectorAll(".rise").forEach(function (el) {
+        var box = el.getBoundingClientRect();
+        var style = getComputedStyle(el);
+        var seen = box.top < window.innerHeight * 0.95 && box.bottom > 0;
+        if (seen && (style.visibility === "hidden" || parseFloat(style.opacity) < 0.05)) {
+          gsap.set(el, { clearProps: "opacity,visibility,transform" });
+        }
+      });
+    }, 1200);
   } catch (err) {
     console.warn("Motion skipped", err);
+    document.querySelectorAll(".rise").forEach(function (el) {
+      el.style.opacity = "";
+      el.style.visibility = "";
+      el.style.transform = "";
+    });
   }
 }
 
