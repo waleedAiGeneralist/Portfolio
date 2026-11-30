@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>
 (function () {
+  document.documentElement.classList.add("js");
   var theme = "dark";
   try {
     var savedTheme = localStorage.getItem("wa-theme");
@@ -153,7 +154,7 @@ body::before{
 }
 img{max-width:100%;display:block}
 a{color:inherit}
-h1,h2,h3{font-family:var(--display);font-weight:500;letter-spacing:-.035em;line-height:.96;text-wrap:balance;margin:0}
+h1,h2,h3{font-family:var(--display);font-weight:500;letter-spacing:-.035em;line-height:.96;text-wrap:balance;overflow-wrap:break-word;margin:0}
 p{margin:0}
 button,a{font-family:inherit}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
@@ -185,13 +186,18 @@ header,main,footer{position:relative;z-index:1}
   position:sticky;top:0;z-index:10;
   height:var(--nav);
   display:flex;align-items:center;
-  background:color-mix(in srgb,var(--bg) 86%,transparent);
-  backdrop-filter:blur(16px);
+  background:transparent;
   border-bottom:1px solid transparent;
 }
+.nav::before{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:color-mix(in srgb,var(--bg) 86%,transparent);
+  backdrop-filter:blur(16px);
+}
+.nav-inner{position:relative;z-index:1}
 .nav.scrolled{border-bottom-color:var(--line)}
-.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;width:min(var(--max),calc(100% - var(--pad)*2));margin-inline:auto}
-.logo{display:flex;align-items:center;text-decoration:none;min-height:44px}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;width:min(var(--max),calc(100% - var(--pad)*2));margin-inline:auto;min-width:0}
+.logo{display:flex;align-items:center;text-decoration:none;min-height:44px;min-width:0}
 .logo{gap:8px}
 .wordmark{height:20px;width:auto;display:block}
 .wordmark-light{display:none}
@@ -226,8 +232,9 @@ html[data-theme="light"] .comet-icon.tone-theme{--comet:#3B5BFF;--ink:#12141A}
 .nav-links{list-style:none;display:flex;gap:4px;margin:0;padding:0}
 .nav-links a{text-decoration:none;color:var(--muted);font-size:.95rem;padding:8px 10px;display:inline-flex;min-height:44px;align-items:center}
 .nav-links a:hover,.nav-links a[aria-current="true"]{color:var(--text)}
-.nav-actions{display:flex;align-items:center;gap:8px}
+.nav-actions{display:flex;align-items:center;gap:8px;flex:none}
 .theme{
+  flex:none;
   min-width:44px;min-height:44px;padding:0 12px;
   background:transparent;color:var(--text);
   border:1px solid var(--line-strong);cursor:pointer;
@@ -269,8 +276,8 @@ html[data-theme="light"] .comet-icon.tone-theme{--comet:#3B5BFF;--ink:#12141A}
   border:1px dashed var(--line-strong);
   background:color-mix(in srgb,var(--bg-elev) 72%,transparent);
 }
-.offer b{font-family:var(--display);font-weight:500;letter-spacing:-.03em;font-size:1.15rem}
-.offer span{color:var(--muted);font-size:.95rem}
+.offer b{font-family:var(--display);font-weight:500;letter-spacing:-.03em;font-size:clamp(1.05rem,2.2vw,1.25rem)}
+.offer span{color:var(--muted);font-size:1rem}
 .offer:hover{border-color:var(--accent)}
 .contact .offer{background:transparent;border-color:color-mix(in srgb,var(--accent-ink) 40%,transparent);color:var(--accent-ink)}
 .contact .offer span{color:color-mix(in srgb,var(--accent-ink) 82%,transparent)}
@@ -329,7 +336,7 @@ section{padding:72px 0}
   width:40px;height:40px;display:grid;place-items:center;
   border:1px dashed var(--line-strong);color:var(--accent);
 }
-.svc h3{font-size:1.45rem;margin-bottom:8px}
+.svc h3{font-size:clamp(1.25rem,2.6vw,1.55rem);margin-bottom:8px}
 .svc p{color:var(--muted);max-width:62ch}
 .svc .kicker{margin-bottom:6px}
 
@@ -352,11 +359,14 @@ section{padding:72px 0}
 .case p a,.steps a{color:var(--text)}
 .case p a:hover,.steps a:hover{color:var(--accent)}
 .clients-inline{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:14px 0;padding:0}
-.clients-inline li{border:1px dashed var(--line-strong);padding:6px 10px;font-size:.95rem;color:var(--text)}
+.clients-inline li{border:1px dashed var(--line-strong);padding:10px 12px;font-size:1rem;color:var(--text)}
 .steps{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}
 .steps li{display:grid;grid-template-columns:36px 1fr;gap:10px;align-items:baseline}
 .steps b{font-weight:600;color:var(--text)}
-.note{margin-top:12px;font-size:.95rem}
+.note{margin-top:12px;font-size:1rem}
+.note a,.follow a,.links a,.foot a,.case h3 a{
+  display:inline-flex;align-items:center;min-height:44px;padding:8px 4px;
+}
 
 /* launchpad */
 .launch{display:grid;gap:28px}
@@ -384,7 +394,7 @@ section{padding:72px 0}
 .days li:not(:last-child)::after{
   content:"";position:absolute;left:8px;top:18px;bottom:0;border-left:1px dashed var(--line-strong);
 }
-.days strong{font-family:var(--display);font-weight:500;letter-spacing:-.03em;font-size:1.15rem}
+.days strong{font-family:var(--display);font-weight:500;letter-spacing:-.03em;font-size:clamp(1.05rem,2vw,1.25rem)}
 .days span{font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
 .days p{color:var(--muted);margin:0}
 .player{position:relative;aspect-ratio:16/9;background:var(--bg-elev);border:1px dashed var(--line-strong);overflow:hidden}
@@ -426,7 +436,7 @@ section{padding:72px 0}
   content:"";position:absolute;left:8px;top:20px;bottom:0;border-left:1px dashed var(--line-strong);
 }
 .job-top{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;justify-content:space-between}
-.job-top h3{font-size:1.25rem}
+.job-top h3{font-size:clamp(1.15rem,2.4vw,1.4rem)}
 .when{font-family:var(--mono);font-size:.75rem;letter-spacing:.06em;color:var(--faint)}
 .org{color:var(--muted);margin:4px 0 8px}
 .timeline ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
@@ -438,7 +448,7 @@ section{padding:72px 0}
 
 /* skills + education */
 .cols{display:grid;gap:28px}
-.group h3{font-size:1.2rem;margin-bottom:8px}
+.group h3{font-size:clamp(1.1rem,2.2vw,1.35rem);margin-bottom:8px}
 .group p{color:var(--muted)}
 .group{padding-top:18px;border-top:1px dashed var(--line-strong)}
 .edu{margin:0}
@@ -451,7 +461,7 @@ section{padding:72px 0}
 .edu dd{margin:0}
 .edu dd span{display:block;color:var(--muted)}
 .lang{margin-top:16px;color:var(--muted)}
-.resume{margin-top:16px;font-family:var(--mono);font-size:.8rem;letter-spacing:.03em;color:var(--muted);max-width:42ch;line-height:1.5}
+.resume{margin-top:16px;font-family:var(--mono);font-size:1rem;letter-spacing:.01em;color:var(--muted);max-width:42ch;line-height:1.5}
 .stack p+p{margin-top:12px}
 .bullets{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
 .bullets li{position:relative;padding-left:16px;color:var(--muted)}
@@ -527,25 +537,49 @@ html[data-theme="light"] #hero3d{display:none}
   .svc a:hover{background:color-mix(in srgb,var(--bg-elev) 70%,transparent)}
 }
 @media (max-width:959px){
-  .menu-btn{display:inline-grid;place-items:center}
+  .menu-btn{display:inline-grid;place-items:center;flex:none}
   .nav-cta{display:none}
+  .nav{z-index:12}
+  .logo{flex:1 1 auto;overflow:hidden}
+  .wordmark{height:16px;width:auto;max-width:100%}
+  .theme{flex:none;min-width:44px;min-height:44px}
   .js .nav-links{
     position:fixed;inset:var(--nav) 0 0 0;z-index:9;
     display:none;flex-direction:column;justify-content:center;gap:6px;
     padding:24px;background:var(--bg);
     border-top:1px solid var(--line);
+    overflow:auto;
   }
   .js .nav-links.open{display:flex}
+  html:has(body.menu-open){overflow:hidden}
   .comet-icon{width:22px;height:22px}
-  .wordmark{height:16px}
   .dock{display:block;position:fixed;z-index:8;left:12px;right:12px;bottom:12px}
-  .dock .btn{width:100%;box-shadow:0 12px 30px rgba(0,0,0,.35)}
-  body{padding-bottom:84px}
+  .dock .btn{
+    width:100%;box-shadow:0 12px 30px rgba(0,0,0,.35);
+    font-size:1rem;line-height:1.25;white-space:normal;text-align:center;
+    padding:10px 14px;min-height:48px;
+  }
+  body{padding-bottom:112px}
   body.menu-open .dock,.dock.is-hidden{display:none}
-  .js .nav-links a{font-family:var(--display);font-size:clamp(1.8rem,7vw,2.4rem);letter-spacing:-.03em;min-height:52px;color:var(--text)}
+  .js .nav-links a{font-family:var(--display);font-size:clamp(1.7rem,7vw,2.4rem);letter-spacing:-.03em;min-height:52px;color:var(--text)}
   .no-js .nav-links{flex-wrap:wrap}
-  .showcase-viewport{overflow-x:auto;scroll-snap-type:x mandatory}
-  .shot{scroll-snap-align:start}
+  .hero-grid,.portrait,.hero-copy,.showcase,.showcase-viewport,.offer,.case,.wrap{min-width:0}
+  .wrap,.showcase,.showcase-viewport,.offer,.case{max-width:100%}
+  .portrait{max-width:min(460px,100%);margin-inline:auto}
+  .hero h1{font-size:clamp(1.9rem,10vw,3.1rem)}
+  .contact h2{font-size:clamp(1.85rem,8.5vw,3.2rem)}
+  .section-head h2{font-size:clamp(1.7rem,6vw,2.6rem)}
+  .actions{flex-direction:column;align-items:stretch}
+  .actions .btn{width:100%}
+  .offer span,.note,.clients-inline li,.days p,.group p,.org,.timeline li li,.bullets li,.edu dd,.lang,.pull,.deck,.support,.follow,.foot,.lead-copy{
+    font-size:1rem;
+  }
+  .showcase{overflow:hidden}
+  .showcase-viewport{overflow-x:auto;scroll-snap-type:x mandatory;max-width:100%}
+  .shot{scroll-snap-align:start;width:min(78vw,300px)}
+  .shot.wide{width:min(88vw,420px)}
+  .clients li:not(:last-child)::after{width:16px;margin:0 8px 4px}
+  section,[id]{scroll-margin-top:calc(var(--nav) + 16px)}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -1179,6 +1213,7 @@ html[data-theme="light"] #hero3d{display:none}
     menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
     menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
     document.body.style.overflow = open ? "hidden" : "";
+    document.documentElement.style.overflow = open ? "hidden" : "";
     document.body.classList.toggle("menu-open", open);
     main.inert = open;
     footer.inert = open;
@@ -1258,7 +1293,7 @@ html[data-theme="light"] #hero3d{display:none}
 </script>
 <script type="module">
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const narrow = matchMedia("(max-width: 760px)").matches;
+const narrow = matchMedia("(max-width: 959px)").matches;
 const saveData = navigator.connection && navigator.connection.saveData;
 const lowPower = (navigator.hardwareConcurrency || 8) <= 4;
 
